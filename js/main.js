@@ -1,3 +1,24 @@
+// Modo claro / escuro.
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var btn = document.querySelector("[data-theme-toggle]");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0f1115" : "#ffffff");
+    if (btn) btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  }
+  apply(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  }
+})();
+
 (function () {
   "use strict";
 
